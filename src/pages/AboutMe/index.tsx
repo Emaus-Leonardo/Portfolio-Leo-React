@@ -6,7 +6,8 @@ import LandingMenuBar from "../../components/landing/LandingMenuBar";
 import SplitText from "../../components/landing/SplitText";
 import Reveal from "../../components/landing/Reveal";
 import { profile } from "../../content/profile";
-import { socials, stats, skillGroups } from "../../util/landing";
+import { socials, skillGroups } from "../../util/landing";
+import StatsRow from "../../components/landing/StatsRow";
 import { downloads } from "../../util/downloads";
 import { useLang, rich, lines } from "../../i18n";
 
@@ -55,7 +56,7 @@ export default function AboutMe() {
         <div className="grid gap-12 lg:gap-16 lg:grid-cols-[340px_minmax(0,1fr)] items-start">
           {/* Profile card (stays pinned while the page scrolls) */}
           <motion.div {...enter(0.25)} className="lg:sticky lg:top-[calc(2rem+24px)]">
-            <aside className="surface rounded-2xl p-5">
+            <aside className="surface-flat rounded-[20px] p-5">
               <div className="group overflow-hidden rounded-xl">
                 <img
                   src="/img/profileAbout.png"
@@ -127,19 +128,7 @@ export default function AboutMe() {
             </section>
 
             {/* Numbers */}
-            <Reveal>
-              <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-10">
-                {stats.map((s, i) => (
-                  <div
-                    key={s.key}
-                    className={`px-6 md:px-8 ${i > 0 ? "md:border-l border-black/10" : ""} ${i % 2 ? "border-l border-black/10" : ""}`}
-                  >
-                    <dd className="text-5xl md:text-6xl font-normal tracking-[-0.05em] leading-none">{s.value}</dd>
-                    <dt className="mt-4 text-xs uppercase tracking-wide text-neutral-500">{t(s.key)}</dt>
-                  </div>
-                ))}
-              </dl>
-            </Reveal>
+            <StatsRow size="md" />
 
             {/* How I work */}
             <section className="grid lg:grid-cols-[0.6fr_1.4fr] gap-8">
@@ -152,7 +141,7 @@ export default function AboutMe() {
               <div className="grid sm:grid-cols-2 gap-3">
                 {principles.map((p, i) => (
                   <Reveal key={p} delay={i * 0.05}>
-                    <div className="surface rounded-2xl p-5 h-full">
+                    <div className="surface-flat rounded-2xl p-5 h-full">
                       <h3 className="font-medium">{t(`ap.${p}.t`)}</h3>
                       <p className="mt-2 text-sm text-neutral-500 leading-relaxed">{t(`ap.${p}.d`)}</p>
                     </div>
