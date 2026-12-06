@@ -8,8 +8,8 @@ const RATIO = { lead: "16 / 10", wide: "1058 / 566", square: "525 / 566" } as co
 // Screens are shown inside a Safari-style window, like the rest of the site's macOS framing.
 function BrowserFrame({ host, children }: { host: string; children: ReactNode }) {
   return (
-    <div className="surface rounded-xl overflow-hidden">
-      <div className="relative h-10 flex items-center px-4 border-b border-black/[0.06] bg-[#f6f6f8]">
+    <div className="surface-flat rounded-xl overflow-hidden">
+      <div className="relative h-10 flex items-center px-4 border-b border-black/[0.1] bg-[#f6f6f8]">
         <div className="flex gap-2" aria-hidden="true">
           <span className="w-3 h-3 rounded-full bg-[#FF5F56]" />
           <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />

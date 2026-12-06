@@ -22,37 +22,55 @@ export default function CaseSidebar({ project, total }: CaseSidebarProps) {
   const { t } = useLang();
   const kind = t(project.technologies.includes("Python") ? "case.kind.desktop" : "case.kind.web");
   const summary = t(`proj.${project.slug}`);
-  const rows = [
+  const demoHost = project.demo ? hostOf(project.demo) ?? project.demo : null;
+  const rows: { label: string; value: React.ReactNode }[] = [
     { label: t("case.kind"), value: kind },
-    { label: t("case.stack"), value: project.technologies.join(", ") },
-    ...(project.demo ? [{ label: t("case.demo"), value: hostOf(project.demo) ?? project.demo }] : []),
+    {
+      label: t("case.stack"),
+      value: (
+        <ul className="flex flex-wrap gap-1.5">
+          {project.technologies.map((tech) => (
+            <li key={tech} className="h-6 px-2.5 inline-flex items-center rounded-full bg-black/[0.04] text-[12px] leading-none text-neutral-700">
+              {tech}
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    ...(demoHost ? [{ label: t("case.demo"), value: <span className="font-mono text-[13px] break-all">{demoHost}</span> }] : []),
     ...(project.github ? [{ label: t("case.source"), value: "GitHub" }] : []),
   ];
 
   return (
     <aside>
-      <div className="surface rounded-2xl p-5">
-        <div className="flex items-center gap-4">
+      <div className="surface-flat rounded-[20px] p-6">
+        <header className="flex items-center gap-4">
           <img
             src={project.iconImg}
             alt=""
-            className="w-16 h-16 rounded-[18px] object-cover object-top ring-1 ring-black/10 shadow-[0_8px_20px_-8px_rgba(0,0,0,0.35)]"
+            className="w-14 h-14 shrink-0 rounded-[16px] object-cover object-top ring-1 ring-black/10"
           />
           <div className="min-w-0">
             <h1 className="text-xl font-medium tracking-[-0.03em] leading-tight text-neutral-900">{project.title}</h1>
-            <p className="mt-1 text-sm text-neutral-500">
-              {kind} · {String(project.index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+            <p className="mt-1 text-[13px] leading-none text-neutral-500">
+              {kind} <span aria-hidden="true">·</span>{" "}
+              <span className="font-mono tabular-nums">
+                {String(project.index + 1).padStart(2, "0")}/{String(total).padStart(2, "0")}
+              </span>
             </p>
           </div>
-        </div>
+        </header>
 
-        {summary && <p className="mt-5 leading-relaxed text-neutral-700">{summary}</p>}
+        {summary && <p className="mt-5 text-[15px] leading-[1.65] text-neutral-600 [text-wrap:pretty]">{summary}</p>}
 
-        <dl className="mt-5 border-t border-black/10 text-sm">
+        <dl className="mt-6 border-t border-black/10">
           {rows.map((r) => (
-            <div key={r.label} className="grid grid-cols-[108px_minmax(0,1fr)] gap-3 py-2.5 border-b border-black/[0.06] last:border-0">
-              <dt className="text-right text-neutral-400">{r.label}:</dt>
-              <dd className="text-neutral-900 [text-wrap:pretty]">{r.value}</dd>
+            <div
+              key={r.label}
+              className="grid grid-cols-[72px_minmax(0,1fr)] items-baseline gap-x-4 py-3.5 border-b border-black/[0.07]"
+            >
+              <dt className="text-[13px] text-neutral-400">{r.label}</dt>
+              <dd className="min-w-0 text-sm leading-snug text-neutral-900 [text-wrap:pretty]">{r.value}</dd>
             </div>
           ))}
         </dl>
@@ -62,19 +80,19 @@ export default function CaseSidebar({ project, total }: CaseSidebarProps) {
             href={project.demo}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-flex w-full items-center justify-between gap-4 h-11 px-4 rounded-xl bg-[#0071e3] text-white font-medium hover:bg-[#0a84ff] transition-colors"
+            className="mt-6 inline-flex w-full items-center justify-between gap-4 h-11 px-4 rounded-xl bg-[#0071e3] text-white font-medium hover:bg-[#0a84ff] transition-colors"
           >
             {t("case.open")} <ArrowUpRight className="w-4 h-4" />
           </a>
         ) : (
-          <span className="mt-2 inline-flex w-full items-center h-11 px-4 rounded-xl bg-[#ebebe8] text-neutral-500 cursor-not-allowed">
+          <span className="mt-6 inline-flex w-full items-center h-11 px-4 rounded-xl bg-[#ebebe8] text-neutral-500 cursor-not-allowed">
             {t("case.nodemo")}
           </span>
         )}
       </div>
 
       {/* signature */}
-      <Link to="/about" className="mt-5 flex items-center gap-3 px-1 group">
+      <Link to="/about" className="mt-5 flex items-center gap-3 px-6 group">
         <img src="/img/profileAbout.png" alt="" className="w-9 h-9 rounded-full object-cover object-[50%_25%] grayscale ring-1 ring-black/10" />
         <span className="text-sm leading-tight">
           <span className="block text-neutral-900 font-medium">{t("case.built")}</span>
