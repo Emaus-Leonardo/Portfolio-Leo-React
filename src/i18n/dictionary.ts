@@ -45,6 +45,11 @@ const en = {
 
   "projects.label": "Projects",
   "projects.title": "Things I've shipped.",
+  "projects.l1": "Things I've",
+  "projects.l2": "shipped.",
+  "projects.count": "projects",
+  "projects.bio": "A selection of what I've built: front-end, back-end and the tools between them.",
+  "projects.scroll": "Scroll down",
   "projects.case": "Case study",
   "projects.demo": "Live demo",
   "projects.hint": "keep scrolling to move on",
@@ -142,6 +147,11 @@ const pt: Record<BaseKey, string> = {
 
   "projects.label": "Projetos",
   "projects.title": "O que já entreguei.",
+  "projects.l1": "O que já",
+  "projects.l2": "entreguei.",
+  "projects.count": "projetos",
+  "projects.bio": "Uma seleção do que já construí: front-end, back-end e as ferramentas entre eles.",
+  "projects.scroll": "Role para baixo",
   "projects.case": "Estudo de caso",
   "projects.demo": "Demo ao vivo",
   "projects.hint": "continue rolando para avançar",
