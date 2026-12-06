@@ -236,7 +236,6 @@ export const profile: Profile = {
     { name: "X", handle: "@EmausLeonardo", href: "https://x.com/EmausLeonardo" },
     { name: "GitHub", handle: "Emaus-Leonardo", href: "https://github.com/Emaus-Leonardo" },
     { name: "LinkedIn", handle: "emaus-leonardo", href: "https://www.linkedin.com/in/emaus-leonardo/" },
-    { name: "Instagram", handle: "@kuri.sz", href: "https://www.instagram.com/kuri.sz/" },
   ],
 
   projects: [
