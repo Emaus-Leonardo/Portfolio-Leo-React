@@ -240,30 +240,6 @@ export const profile: Profile = {
 
   projects: [
     {
-      slug: "app-clima",
-      title: "App Clima",
-      technologies: ["HTML", "JavaScript", "CSS"],
-      summary: {
-        en: "Weather app built with JavaScript, HTML and CSS.",
-        pt: "Aplicativo de Clima JavaScript, HTML e CSS",
-      },
-      image: "/img/appClima.jpg",
-      github: "https://github.com/Emaus-Leonardo/App-Clima",
-      demo: "https://emaus-leonardo.github.io/App-Clima/",
-    },
-    {
-      slug: "to-do-list",
-      title: "To-Do-List",
-      technologies: ["HTML", "JavaScript", "CSS"],
-      summary: {
-        en: "To-do list built with HTML, CSS and JavaScript.",
-        pt: "To do List utilizando HTML, CSS e javaScript",
-      },
-      image: "/img/toDoList.jpg",
-      github: "https://github.com/Emaus-Leonardo/To-Do-List",
-      demo: "https://emaus-leonardo.github.io/To-Do-List/",
-    },
-    {
       slug: "refresh-shop",
       title: "Refresh Shop",
       technologies: ["Python"],
@@ -333,6 +309,53 @@ export const profile: Profile = {
       image: "/img/duarte-cruz-saude.jpg",
       demo: "https://duarteecruzsaude.com.br/",
       featured: true,
+    },
+    {
+      slug: "santa-cruz-saude",
+      title: "Santa Cruz Saúde",
+      technologies: ["Landing page"],
+      summary: {
+        en: "Landing page for a health-plan administrator in Campo Grande, MS, covering business and membership plans.",
+        pt: "Landing page de uma administradora de planos de saúde de Campo Grande, MS, com planos empresariais e por adesão.",
+      },
+      image: "/img/santa-cruz-saude.jpg",
+      demo: "https://santacruzsaude.com.br/",
+      featured: true,
+    },
+    {
+      slug: "deisse-healthcare",
+      title: "Deissê Healthcare",
+      technologies: ["Landing page"],
+      summary: {
+        en: "Landing page for a healthcare supplies and medication management company serving hospitals and clinics.",
+        pt: "Landing page de uma empresa de gestão de medicamentos e suprimentos à saúde para hospitais e clínicas.",
+      },
+      image: "/img/deisse-healthcare.jpg",
+      demo: "https://deissehealthcare.com.br/",
+      featured: true,
+    },
+    {
+      slug: "dec-technology",
+      title: "D&C Technology",
+      technologies: ["Landing page"],
+      summary: {
+        en: "Landing page for a technology company that builds digital solutions for businesses.",
+        pt: "Landing page de uma empresa de tecnologia que cria soluções digitais para empresas.",
+      },
+      image: "/img/dec-technology.jpg",
+      demo: "https://dectechnology.com.br/",
+      featured: true,
+    },
+    {
+      slug: "morena-print",
+      title: "Morena Print",
+      technologies: ["Landing page"],
+      summary: {
+        en: "Landing page for a quick-print shop in Campo Grande: digital printing, product personalization and visual communication.",
+        pt: "Landing page de uma gráfica rápida de Campo Grande: impressão digital, personalização de produtos e comunicação visual.",
+      },
+      image: "/img/morena-print.jpg",
+      demo: "https://www.morenaprint.com.br/",
     },
   ],
 };
