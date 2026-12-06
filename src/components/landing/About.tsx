@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Reveal from "./Reveal";
-import { stats } from "../../util/landing";
+import StatsRow from "./StatsRow";
 import { useLang } from "../../i18n";
 
 const linkClass =
@@ -38,21 +38,9 @@ export default function About() {
             </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="mt-24 md:mt-28">
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-y-10">
-            {stats.map((s, i) => (
-              <div
-                key={s.key}
-                className={`px-6 md:px-10 ${i > 0 ? "md:border-l border-black/10" : ""} ${i % 2 ? "border-l border-black/10 md:border-l" : ""}`}
-              >
-                <dd className="text-6xl md:text-7xl font-normal tracking-[-0.05em] text-neutral-900 leading-none">
-                  {s.value}
-                </dd>
-                <dt className="mt-5 text-xs md:text-sm uppercase tracking-wide text-neutral-500">{t(s.key)}</dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+        <div className="mt-24 md:mt-28">
+          <StatsRow />
+        </div>
       </div>
     </section>
   );
