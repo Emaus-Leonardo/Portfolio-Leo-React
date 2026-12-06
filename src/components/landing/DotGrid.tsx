@@ -28,7 +28,7 @@ export default function DotGrid({ className = "", style }: DotGridProps) {
     let grid = 22, offset = 11, cols = 0, rows = 0, w = 1, h = 1, dpr = 1;
     let trail = new Float32Array(0);
     let raf = 0, alive = true;
-    let blockers: Rect[] = []; // rects of links/buttons that no pixel may cover
+    let blockers: Rect[] = []; // rects of links, buttons and marked text that no pixel may cover
     const target = { x: 0, y: 0, inside: false };
     const pos = { x: 0, y: 0 };
     let intensity = 0;
@@ -46,16 +46,24 @@ export default function DotGrid({ className = "", style }: DotGridProps) {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measure();
     };
 
     const PAD = 8;
+    // Links and buttons block their box. Text marked data-dot-block blocks line by line, because
+    // a heading or paragraph is a block as wide as its column, far wider than the words in it.
+    const rectsOf = (el: Element): DOMRect[] => {
+      if (!el.hasAttribute("data-dot-block")) return [el.getBoundingClientRect()];
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+    };
     const measure = () => {
       const rect = canvas.getBoundingClientRect();
-      const els = canvas.closest("section")?.querySelectorAll("a, button") ?? [];
-      blockers = [...els].map((el): Rect => {
-        const r = el.getBoundingClientRect();
-        return [r.left - rect.left - PAD, r.top - rect.top - PAD, r.right - rect.left + PAD, r.bottom - rect.top + PAD];
-      });
+      const els = canvas.closest("section")?.querySelectorAll("a, button, [data-dot-block]") ?? [];
+      blockers = [...els].flatMap((el) =>
+        rectsOf(el).map((r): Rect => [r.left - rect.left - PAD, r.top - rect.top - PAD, r.right - rect.left + PAD, r.bottom - rect.top + PAD]),
+      );
     };
     const blocked = (x: number, y: number) => blockers.some((b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
 
@@ -117,8 +125,9 @@ export default function DotGrid({ className = "", style }: DotGridProps) {
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      // Over a link or button the effect gets out of the way.
-      const overUi = !!(e.target as Element | null)?.closest?.("a, button");
+      // Over a link, a button or a line of text the effect gets out of the way.
+      if (!raf) measure(); // layout may have changed since the last burst of movement
+      const overUi = !!(e.target as Element | null)?.closest?.("a, button") || blocked(x, y);
       const inside = !overUi && x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
       if (inside && !target.inside) {
         pos.x = x;
