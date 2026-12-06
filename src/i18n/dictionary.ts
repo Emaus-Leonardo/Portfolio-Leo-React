@@ -40,6 +40,7 @@ const en = {
   "stat.learn": "Things left to learn",
 
   "skills.label": "Skills",
+  "skills.hint": "Grab a pill and throw it",
   "skills.title": "Tools I reach for|every day.",
 
   "projects.label": "Projects",
@@ -136,6 +137,7 @@ const pt: Record<BaseKey, string> = {
   "stat.learn": "Coisas para aprender",
 
   "skills.label": "Skills",
+  "skills.hint": "Pegue uma pílula e arremesse",
   "skills.title": "Ferramentas que uso|no dia a dia.",
 
   "projects.label": "Projetos",
