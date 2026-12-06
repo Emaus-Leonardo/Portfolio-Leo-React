@@ -64,14 +64,8 @@ const en = {
   "contact.title1": "Have something in mind?",
   "contact.title2": "Let's talk.",
   "contact.touch": "Get in touch",
+  "contact.cv": "Download CV",
 
-  "footer.blurb": "Full stack developer. Building clean, fast interfaces and the APIs behind them.",
-  "footer.navigate": "Navigate",
-  "footer.social": "Social",
-  "footer.elsewhere": "Elsewhere",
-  "footer.rights": "Designed like a Mac.",
-  "footer.letters": "hover the letters · drag them around",
-  "footer.top": "Back to top",
 
   "dl.cv": "Download CV (.md)",
   "dl.portfolio": "Portfolio for AI (.md)",
@@ -166,14 +160,8 @@ const pt: Record<BaseKey, string> = {
   "contact.title1": "Tem algo em mente?",
   "contact.title2": "Vamos conversar.",
   "contact.touch": "Entrar em contato",
+  "contact.cv": "Baixar currículo",
 
-  "footer.blurb": "Desenvolvedor full stack. Construindo interfaces limpas e rápidas e as APIs por trás delas.",
-  "footer.navigate": "Navegar",
-  "footer.social": "Redes",
-  "footer.elsewhere": "Outros",
-  "footer.rights": "Feito como um Mac.",
-  "footer.letters": "passe o mouse nas letras · arraste-as",
-  "footer.top": "Voltar ao topo",
 
   "dl.cv": "Baixar currículo (.md)",
   "dl.portfolio": "Portfólio para IAs (.md)",

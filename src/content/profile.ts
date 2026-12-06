@@ -90,7 +90,7 @@ export const profile: Profile = {
   name: "Emaús Leonardo",
   nickname: "Léo",
   handle: "@EmausLeonardo",
-  email: "",
+  email: "contato.emausleonardo1@gmail.com",
   location: { en: "Brazil", pt: "Brasil" },
   roles: {
     en: ["Front-end developer", "Full stack developer"],
