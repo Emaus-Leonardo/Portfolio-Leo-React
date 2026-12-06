@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Wifi, BatteryFull, Monitor, Github, FileText } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Wifi, BatteryFull, Github, FileText } from "lucide-react";
 import { FaApple } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { sections, socials, type SectionId } from "../../util/landing";
@@ -101,13 +101,6 @@ export default function LandingMenuBar({ active, title = "Léo's Portfolio" }: L
                     <span className="text-[10px] opacity-60">{s.handle}</span>
                   </a>
                 ))}
-                <div className="h-px bg-black/10 my-1.5 mx-2" />
-                <Link
-                  to="/desktop"
-                  className="flex items-center gap-2 px-3 py-1.5 rounded-md hover:bg-[#0071e3] hover:text-white"
-                >
-                  <Monitor className="w-3.5 h-3.5" /> {t("menu.openDesktop")}
-                </Link>
               </motion.div>
             )}
           </AnimatePresence>
@@ -147,12 +140,6 @@ export default function LandingMenuBar({ active, title = "Léo's Portfolio" }: L
           </a>
         )}
         <LangSwitch />
-        <Link
-          to="/desktop"
-          className="hidden sm:flex items-center gap-1.5 px-2 py-0.5 rounded hover:bg-black/5 transition-colors"
-        >
-          <Monitor className="w-3.5 h-3.5" /> {t("menu.desktop")}
-        </Link>
         <a
           href={socials[0].href}
           target="_blank"

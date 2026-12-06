@@ -190,7 +190,6 @@ export function renderPortfolio(lang: Lang, opts: RenderOptions = {}): string {
     `- [/](${url(opts, "/")}): ${c.pages.home}`,
     `- [/about](${url(opts, "/about")}): ${c.pages.about}`,
     `- [/work/:slug](${url(opts, "/work/" + profile.projects[0].slug)}): ${c.pages.work}`,
-    `- [/desktop](${url(opts, "/desktop")}): ${c.pages.desktop}`,
     "",
     `## ${c.formats}`,
     "",
