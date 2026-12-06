@@ -1,0 +1,248 @@
+/*
+ * Entry Point CTA: one banner, printed twice.
+ * .epcta__face is the resting banner; .epcta__fill is an identical copy in the inverted colours,
+ * clipped to a circle that grows from where the cursor entered (--ex / --ey) and shrinks toward
+ * where it leaves. Both copies share one layout, so the headline flips exactly on the circle's edge.
+ */
+
+.epcta {
+  --epcta-bg: #fafafa;
+  --epcta-fg: #0c0c10;
+  --epcta-fill: #0071e3;
+  --epcta-fill-fg: #ffffff;
+  --epcta-radius: 0px;
+  --epcta-min-h: min(88svh, 760px);
+  --epcta-headline: clamp(2.75rem, 9.5vw, 9rem);
+  --epcta-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--epcta-fg) 14%, transparent);
+  border-radius: var(--epcta-radius);
+  background: var(--epcta-bg);
+  color: var(--epcta-fg);
+}
+.epcta--night {
+  --epcta-bg: #0c0c10;
+  --epcta-fg: #fafafa;
+  --epcta-fill: #0071e3;
+  --epcta-fill-fg: #ffffff;
+}
+
+.epcta__link {
+  --ex: 50%;
+  --ey: 50%;
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: var(--epcta-min-h);
+  background: var(--epcta-bg);
+  color: var(--epcta-fg);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.epcta__link:focus-visible {
+  outline: 2px solid var(--epcta-fill);
+  outline-offset: 3px;
+}
+
+/* the two copies share one layout */
+.epcta__face,
+.epcta__fill {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(32px, 6vw, 80px);
+  min-height: inherit;
+  padding: clamp(24px, 4vw, 56px);
+  box-sizing: border-box;
+}
+.epcta__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--epcta-fill);
+  color: var(--epcta-fill-fg);
+  clip-path: circle(0% at var(--ex) var(--ey));
+  transition: clip-path 0.75s var(--epcta-ease);
+  pointer-events: none;
+}
+/* 150% of the reference radius reaches the far corner from any entry point */
+.epcta__link[data-on] .epcta__fill {
+  clip-path: circle(150% at var(--ex) var(--ey));
+}
+
+.epcta__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.epcta__eyebrow {
+  max-width: 34ch;
+  padding-top: 0.35em;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  opacity: 0.7;
+}
+.epcta__arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(48px, 5.5vw, 76px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 999px;
+}
+.epcta__arrow svg {
+  width: 42%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.45s var(--epcta-ease);
+}
+/* tilts the arrow from up-right to pointing right */
+.epcta__link[data-on] .epcta__arrow svg {
+  transform: rotate(45deg);
+}
+
+.epcta__headline {
+  display: block;
+  max-width: 16ch;
+  font-size: var(--epcta-headline);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+.epcta__soft {
+  opacity: 0.45;
+}
+
+.epcta__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.epcta__details span:first-child {
+  opacity: 1;
+}
+.epcta__details span:not(:first-child) {
+  opacity: 0.6;
+}
+
+/* Real links under the banner (CV, e-mail, socials) */
+.epcta__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  padding: 16px clamp(24px, 4vw, 56px);
+  border-top: 1px solid color-mix(in srgb, var(--epcta-fg) 14%, transparent);
+  font-size: 0.875rem;
+}
+.epcta__links a {
+  padding: 6px 0;
+  color: color-mix(in srgb, var(--epcta-fg) 70%, transparent);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.epcta__links a:hover,
+.epcta__links a:focus-visible {
+  color: var(--epcta-fg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* the two actions: primary (filled) and ghost (outlined) */
+.epcta__links a[data-btn] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--epcta-fg);
+  border-radius: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.epcta__links a[data-btn="primary"] {
+  background: var(--epcta-fg);
+  color: var(--epcta-bg);
+}
+.epcta__links a[data-btn="primary"]:hover,
+.epcta__links a[data-btn="primary"]:focus-visible {
+  background: var(--epcta-fill);
+  border-color: var(--epcta-fill);
+  color: var(--epcta-fill-fg);
+  text-decoration: none;
+}
+.epcta__links a[data-btn="ghost"] {
+  color: var(--epcta-fg);
+  border-color: color-mix(in srgb, var(--epcta-fg) 30%, transparent);
+}
+.epcta__links a[data-btn="ghost"]:hover,
+.epcta__links a[data-btn="ghost"]:focus-visible {
+  border-color: var(--epcta-fg);
+  text-decoration: none;
+}
+/* the text links (socials) sit to the right of the buttons */
+.epcta__links a:not([data-btn]):first-of-type,
+.epcta__links a[data-btn] + a:not([data-btn]) {
+  margin-left: auto;
+}
+@media (max-width: 640px) {
+  .epcta__links a:not([data-btn]):first-of-type,
+  .epcta__links a[data-btn] + a:not([data-btn]) {
+    margin-left: 0;
+  }
+  /* buttons share the first row, the social links get their own */
+  .epcta__links a[data-btn] {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  /* the social links split the last row evenly, edge to edge */
+  .epcta__links a:not([data-btn]) {
+    flex: 1 1 0;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 0;
+  }
+  .epcta__links a[data-btn] + a:not([data-btn]) {
+    margin-left: 0;
+  }
+}
+
+/* Reduced motion: no sweeping circle, just a crossfade between the two colourways. */
+.epcta[data-motion="reduced"] .epcta__fill {
+  clip-path: none;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+.epcta[data-motion="reduced"] .epcta__link[data-on] .epcta__fill {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .epcta__fill {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 0.2s linear;
+  }
+  .epcta__link[data-on] .epcta__fill {
+    opacity: 1;
+  }
+  .epcta__arrow svg {
+    transition: none;
+    transform: none !important;
+  }
+}
