@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Lanyard from "../Lanyard/Lanyard";
@@ -7,6 +7,8 @@ import { useResponsive } from "../../hooks/useReponsive";
 import { useBadgeTerminal } from "../../hooks/useBadgeTerminal";
 import { createBadgeAssets, type BadgeAssets } from "../../util/badge";
 import SplitText from "./SplitText";
+import AgentOverlay from "./AgentOverlay";
+import { useHeroIntro, type IntroTarget } from "../../hooks/useHeroIntro";
 import DotGrid from "./DotGrid";
 import { socials, skillGroups, badgeHandle } from "../../util/landing";
 import { useLang } from "../../i18n";
@@ -20,10 +22,55 @@ const rise = (i: number) => ({
   transition: { duration: 0.8, delay: 0.1 + i * 0.09, ease },
 });
 
+// Lives in memory, not storage: a reload (F5) plays the intro again, coming back to the home
+// through the site's own routes does not.
+let introSeen = false;
+const fade = "transition-opacity duration-500";
+
+// The intro plays on every page load, and never under reduced motion.
+const shouldPlayIntro = () => {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    return !introSeen;
+  } catch {
+    return false;
+  }
+};
+
 export default function Hero() {
   const { t, lang } = useLang();
   const roles = useMemo(() => [t("hero.role1"), t("hero.role2")], [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const role = useTypewriter(roles);
+  const title = t("hero.title");
+
+  // Intro: a scripted "design agent" assembles the copy block (see useHeroIntro).
+  const [introOn] = useState(shouldPlayIntro);
+  const intro = useHeroIntro(introOn, title.length, socials.length, () => {
+    introSeen = true;
+  });
+  const copyRef = useRef<HTMLDivElement>(null);
+  const titleRef = useRef<HTMLSpanElement>(null);
+  const roleRef = useRef<HTMLSpanElement>(null);
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const ctaRef = useRef<HTMLAnchorElement>(null);
+  const aboutRef = useRef<HTMLAnchorElement>(null);
+  // one ref per social link: the agent selects each of them in turn
+  const socialRefs = useMemo(() => socials.map(() => React.createRef<HTMLAnchorElement>()), []);
+  const targets = useMemo(() => {
+    const t: Partial<Record<IntroTarget, React.RefObject<HTMLElement>>> = {
+      title: titleRef,
+      role: roleRef,
+      text: textRef,
+      cta: ctaRef,
+      about: aboutRef,
+    };
+    socialRefs.forEach((r, i) => (t[`social${i}`] = r));
+    return t as Record<IntroTarget, React.RefObject<HTMLElement>>;
+  }, [socialRefs]);
+  // Without the intro the old entrance runs; with it, the intro's state decides what is visible.
+  const anim = (i: number) => (introOn ? {} : rise(i));
+  const mode = introOn ? "intro" : "page";
+  const vis = (on: boolean) => (introOn ? `${fade} ${on ? "opacity-100" : "opacity-0"}` : "");
   const { isMobile, isDesktop } = useResponsive();
   const [badge, setBadge] = useState<BadgeAssets | null>(null);
   const [flipped, setFlipped] = useState(false);
@@ -65,47 +112,84 @@ export default function Hero() {
 
       <div className="mx-auto w-full max-w-7xl min-h-screen grid lg:grid-cols-[1.1fr_1fr] items-center">
         {/* Copy */}
-        <div className="relative z-10 pt-32 pb-28 md:pt-36 md:pb-6 lg:pt-24 lg:pb-24 lg:pointer-events-none [&_a]:pointer-events-auto">
-          <h1 className="mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em] text-neutral-900">
-            <SplitText text={t("hero.title")} />
+        <div
+          ref={copyRef}
+          className="relative z-10 pt-32 pb-28 md:pt-36 md:pb-6 lg:pt-24 lg:pb-24 lg:pointer-events-none [&_a]:pointer-events-auto"
+        >
+          <h1 data-dot-block className="mt-6 text-[clamp(2.25rem,4.4vw,3.75rem)] font-medium leading-[1.05] tracking-[-0.04em] text-neutral-900">
+            {introOn ? (
+              <>
+                <span className="sr-only">{title}</span>
+                <span ref={titleRef} aria-hidden="true" className="inline-block">
+                  {title.slice(0, intro.typed)}
+                  {intro.running && intro.typed > 0 && intro.typed < title.length && (
+                    <span className="relative inline-block w-0 align-baseline">
+                      <span className="absolute left-0 top-[0.1em] block h-[0.85em] w-[0.06em] bg-[#0071e3]" />
+                    </span>
+                  )}
+                  <span className="opacity-0">{title.slice(intro.typed)}</span>
+                </span>
+              </>
+            ) : (
+              <SplitText text={title} />
+            )}
           </h1>
 
           <motion.p
-            {...rise(2)}
+            key={"role" + mode}
+            data-dot-block
+            {...anim(2)}
             transition={{ duration: 0.6, delay: 0.7, ease }}
-            className="mt-2 h-8 md:h-9 whitespace-nowrap text-xl md:text-2xl font-medium tracking-[-0.03em] text-neutral-400"
+            className={`relative mt-2 h-8 md:h-9 whitespace-nowrap text-xl md:text-2xl font-medium tracking-[-0.03em] text-neutral-400 ${vis(intro.role)}`}
           >
             <span className="caret">{role}</span>
+            {/* invisible, as wide as the longest role: what the selection box measures */}
+            <span ref={roleRef} aria-hidden="true" className="invisible absolute left-0 top-0">
+              {roles.reduce((a, b) => (b.length > a.length ? b : a), "")}
+            </span>
           </motion.p>
 
-          <motion.p {...rise(2)} className="mt-8 max-w-md text-base leading-relaxed text-neutral-600">
+          <motion.p
+            key={"text" + mode}
+            ref={textRef}
+            data-dot-block
+            {...anim(2)}
+            className={`mt-8 max-w-md text-base leading-relaxed transition-colors duration-500 ${
+              introOn && intro.text !== "final" ? "text-neutral-300" : "text-neutral-600"
+            } ${vis(intro.text !== "hidden")}`}
+          >
             {t("hero.text")}
           </motion.p>
 
-          <motion.div {...rise(3)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <motion.div key={"cta" + mode} {...anim(3)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
+              ref={ctaRef}
               href="#projects"
-              className="group inline-flex items-center gap-2 h-12 px-6 rounded-full bg-neutral-900 text-white font-medium hover:bg-black transition-colors"
+              className={`group inline-flex items-center gap-2 h-12 px-6 rounded-full bg-neutral-900 text-white font-medium hover:bg-black transition-colors ${vis(intro.cta !== "hidden")}`}
             >
-              {t("hero.cta")}
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <span className={`inline-flex items-center gap-2 ${introOn ? `${fade} ${intro.cta === "full" ? "opacity-100" : "opacity-0"}` : ""}`}>
+                {t("hero.cta")}
+                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
             </a>
             <a
+              ref={aboutRef}
               href="#about"
-              className="text-neutral-900 underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors"
+              className={`text-neutral-900 underline underline-offset-4 decoration-black/20 hover:decoration-black transition-colors ${vis(intro.about)}`}
             >
               {t("hero.about")}
             </a>
           </motion.div>
 
-          <motion.ul {...rise(4)} className="mt-16 flex flex-wrap gap-x-6 gap-y-2 text-sm text-neutral-500">
-            {socials.map((s) => (
+          <motion.ul key={"soc" + mode} {...anim(4)} className="mt-16 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-neutral-500">
+            {socials.map((s, i) => (
               <li key={s.name}>
                 <a
+                  ref={socialRefs[i]}
                   href={s.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-neutral-900 transition-colors"
+                  className={`inline-flex items-center gap-1 hover:text-neutral-900 transition-colors ${vis(intro.socials > i)}`}
                 >
                   {s.name}
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -113,6 +197,8 @@ export default function Hero() {
               </li>
             ))}
           </motion.ul>
+
+          {intro.running && <AgentOverlay state={intro} containerRef={copyRef} targets={targets} />}
         </div>
 
         {/* Badge: hangs from the very top of the page, right below the menu bar. Not shown on phones. */}
